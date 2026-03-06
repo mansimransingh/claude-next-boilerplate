@@ -71,8 +71,8 @@ The app uses SQLite with raw SQL. The database connection is in `src/lib/db.ts`.
 ### Writing a migration
 
 1. Create a new `.sql` file in `migrations/` with a timestamp prefix:
-   - Format: `NNN_description.sql` (e.g., `001_create_posts.sql`, `002_add_post_tags.sql`)
-   - Use the next sequential number
+   - Format: `YYYYMMDDHHMMSS_description.sql` (e.g., `20260306120000_create_posts.sql`)
+   - Generate timestamp with `date +%Y%m%d%H%M%S`
 2. Write standard SQL (SQLite dialect)
 3. Run `pnpm db:migrate` to apply
 

@@ -11,13 +11,13 @@ Use this skill when implementing a feature that requires a new database table, a
 
 ## Steps
 
-1. Check existing migrations to find the next sequence number:
+1. Generate a timestamp for the migration filename:
    ```bash
-   ls migrations/
+   date +%Y%m%d%H%M%S
    ```
 
-2. Create a new migration file with the next number and a descriptive name:
-   - Format: `NNN_description.sql` (e.g., `001_create_posts.sql`)
+2. Create a new migration file in `migrations/` using the timestamp prefix:
+   - Format: `YYYYMMDDHHMMSS_description.sql` (e.g., `20260306120000_create_posts.sql`)
    - Use SQLite dialect
 
 3. Write the SQL in the migration file. Example:
@@ -35,7 +35,7 @@ Use this skill when implementing a feature that requires a new database table, a
    pnpm db:migrate
    ```
 
-5. Verify it applied successfully (should print "Applied: NNN_description.sql")
+5. Verify it applied successfully (should print "Applied: YYYYMMDDHHMMSS_description.sql")
 
 ## Rules
 
@@ -44,3 +44,4 @@ Use this skill when implementing a feature that requires a new database table, a
 - Include proper constraints (NOT NULL, UNIQUE, FOREIGN KEY) where appropriate
 - Use `TEXT NOT NULL DEFAULT (datetime('now'))` for timestamp columns in SQLite
 - Use `INTEGER PRIMARY KEY AUTOINCREMENT` for auto-incrementing IDs
+- Timestamps allow migrations from different feature branches to coexist without conflicts

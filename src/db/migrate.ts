@@ -16,7 +16,7 @@ const applied = new Set(
   db
     .prepare("SELECT name FROM _migrations ORDER BY name")
     .all()
-    .map((row: { name: string }) => row.name)
+    .map((row) => (row as { name: string }).name)
 );
 
 if (!fs.existsSync(MIGRATIONS_DIR)) {
